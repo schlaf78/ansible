@@ -1,0 +1,7 @@
+- name: Reboot if kernel updated
+  ansible.builtin.reboot:
+    msg: "Rebooting after kernel upgrade"
+    connect_timeout: 5
+    reboot_timeout: 600
+    test_command: whoami
+  when: kernel_result.changed

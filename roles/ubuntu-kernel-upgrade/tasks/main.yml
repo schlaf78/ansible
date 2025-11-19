@@ -1,0 +1,16 @@
+---
+- name: Update APT cache
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install latest HWE kernel for Ubuntu 22.04 (6.x series)
+  ansible.builtin.apt:
+    name: linux-generic-hwe-22.04
+    state: latest
+  register: kernel_result
+  notify: Reboot if kernel updated
+
+- name: Show kernel upgrade summary
+  ansible.builtin.debug:
+    msg: "HWE kernel installed or updated: {{ kernel_result.changed }}"

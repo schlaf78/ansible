@@ -1,0 +1,16 @@
+---
+- name: Update APT cache
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Upgrade installed packages (safe)
+  ansible.builtin.apt:
+    upgrade: yes        # ❌ safe upgrade, does not update kernel
+    autoremove: yes
+    autoclean: yes
+  register: upgrade_result
+
+- name: Show upgrade summary
+  ansible.builtin.debug:
+    msg: "Regular packages upgraded? {{ upgrade_result.changed }}"

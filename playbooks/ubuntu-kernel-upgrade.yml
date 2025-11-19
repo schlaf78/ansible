@@ -1,0 +1,8 @@
+---
+- name: Full system upgrade including kernel
+  hosts: all
+  become: true
+  gather_facts: yes
+
+  roles:
+    - ubuntu-kernel-upgrade
